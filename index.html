@@ -8,15 +8,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Cephalometry Studio" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="description" content="Cephalometry Studio — a free, browser-based tool for cephalometric analysis. Place landmarks, take measurements, run reliability statistics, and generate reports. No backend required." />
-    <meta property="og:title" content="Cephalometry Studio" />
-    <meta property="og:description" content="Browser-based cephalometric analysis — landmarking, measurements, statistics, and reporting." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://cephalometry.studio" />
-    <meta property="og:image" content="/og-image.png" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Title, description, address and link previews: filled in per page by the build (src/lib/seo.js). -->
+    <!--seo:head--><!--/seo:head-->
     <meta name="theme-color" content="#1a1a2e" />
-    <link rel="canonical" href="https://cephalometry.studio" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="apple-touch-startup-image" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)" href="/splash-640x1136.png" />
@@ -26,12 +20,14 @@
     <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1290x2796.png" />
     <link rel="apple-touch-startup-image" media="screen and (min-device-width: 768px) and (max-device-width: 1024px) and (-webkit-device-pixel-ratio: 2)" href="/splash-1536x2048.png" />
     <link rel="apple-touch-startup-image" media="screen and (min-device-width: 834px) and (max-device-width: 1112px) and (-webkit-device-pixel-ratio: 2)" href="/splash-2048x2732.png" />
-    <title>Cephalometry Studio</title>
     <style>
       body { margin: 0; background: #1a1a2e; }
       #splash { display:flex; align-items:center; justify-content:center; height:100vh; height:100dvh; width:100%; box-sizing:border-box; padding:24px; background:#1a1a2e; flex-direction:column; gap:16px; text-align:center; }
       #splash-logo { font-family: 'Syne', sans-serif; font-size: clamp(24px, 8vw, 28px); font-weight: 800; color: #7c5cfc; line-height: 1.2; text-align:center; }
       #splash-sub { font-family: 'DM Sans', sans-serif; font-size: 13px; color: #888; text-align:center; }
+      #seo-text { max-width: 680px; margin: 0 auto; padding: 8px 24px 64px; box-sizing: border-box; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.6; color: #b8b8c8; }
+      #seo-text h1, #seo-text h2, #seo-text h3 { color: #fff; line-height: 1.25; }
+      #seo-text a { color: #a48bff; }
       @keyframes splashPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
       #splash-dot { animation: splashPulse 1.2s ease-in-out infinite; }
     </style>
@@ -43,6 +39,9 @@
         <span id="splash-logo">Cephalometry Studio</span>
         <span id="splash-sub"><span id="splash-dot">●</span> loading</span>
       </div>
+      <main id="seo-text">
+    <!--seo:body--><!--/seo:body-->
+      </main>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

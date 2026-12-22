@@ -2,15 +2,33 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import { configDefaults } from "vitest/config";
+import { renderPage } from "./src/lib/seo.js";
 
 // Same as vercel.json: lets the AI use several threads where the browser supports it.
 const ISOLATION = { "Document-Isolation-Policy": "isolate-and-credentialless" };
+
+// Fills index.html with the page's own head and text, and writes features.html
+// (served at /features) from it. See docs/SEO.md.
+const seoPages = {
+  name: "seo-pages",
+  enforce: "post",
+  transformIndexHtml: (html, ctx) => renderPage(html, ctx.originalUrl?.split(/[?#]/)[0] === "/features" ? "/features" : "/"),
+  generateBundle: {
+    order: "post",
+    handler(_, bundle) {
+      const index = bundle["index.html"];
+      if (!index) return; // worker bundles
+      this.emitFile({ type: "asset", fileName: "features.html", source: renderPage(String(index.source), "/features") });
+    },
+  },
+};
 
 export default defineConfig({
   server: { headers: ISOLATION },
   preview: { headers: ISOLATION },
   plugins: [
     react(),
+    seoPages,
     // Service worker (production builds only): the app shell is precached so the
     // app opens offline; the ONNX runtime and the PDF fonts are cached the first
     // time they are used. The landmark model has its own cache (storage/modelCache.js).
@@ -22,7 +40,7 @@ export default defineConfig({
         // wasm: the DICOM decoders (~400 KB) so DICOM files open offline too;
         // the AI runtime under /ort/ is excluded below and cached on use.
         globPatterns: ["**/*.{js,css,html,svg,woff2,png,webmanifest,wasm}"],
-        globIgnores: ["models/**", "ort/**", "fonts/**", "splash-*.png", "og-image.png", "contribute.html", "privacy.html", "404.html"],
+        globIgnores: ["models/**", "ort/**", "fonts/**", "splash-*.png", "og-image.png", "contribute.html", "privacy.html", "404.html", "features.html"],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: "index.html",
         navigateFallbackDenylist: [/^\/contribute\.html/, /^\/privacy\.html/, /^\/models\//, /^\/ort\//, /^\/fonts\//],

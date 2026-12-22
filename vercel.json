@@ -17,5 +17,7 @@
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     }
   ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "trailingSlash": false,
+  "redirects": [{ "source": "/features.html", "destination": "/features", "permanent": true }],
+  "rewrites": [{ "source": "/features", "destination": "/features.html" }]
 }

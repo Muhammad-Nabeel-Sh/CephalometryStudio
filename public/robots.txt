@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://cephalometry.studio/sitemap.xml
+Sitemap: https://cephalometry-studio.vercel.app/sitemap.xml

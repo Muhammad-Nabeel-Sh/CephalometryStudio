@@ -10,6 +10,7 @@ import FeaturesPage from "./FeaturesPage.jsx";
 import WhatsNewDialog from "./WhatsNewDialog.jsx";
 import { SessionThumb } from "./SessionFilmstrip.jsx";
 import { useDialogA11y } from "../hooks/useDialogA11y.js";
+import { applyPageMeta, HOME_HEADING, HOME_INTRO } from "../lib/seo.js";
 import { Icon } from "../ui/icons.jsx";
 import { BACKDROP } from "../ui/tokens.js";
 
@@ -389,6 +390,16 @@ export default function HomePage({
       if (window.location.pathname !== "/")
         window.history.replaceState(null, "", "/");
     }
+  };
+  useEffect(() => { applyPageMeta(view === "features" ? "/features" : "/"); }, [view]);
+  // A real link, so search engines and "open in new tab" work; a plain click stays in the app.
+  const featuresLink = {
+    href: "/features",
+    onClick: (e) => {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openView("features");
+    },
   };
   const openCases = () => openView("cases");
   useEffect(() => {
@@ -899,9 +910,9 @@ export default function HomePage({
             color: t.tx,
           }}
         >
-          Precision Landmark
+          {HOME_HEADING[0]}{" "}
           <br />
-          <span style={{ color: t.acc }}>Analysis Platform</span>
+          <span style={{ color: t.acc }}>{HOME_HEADING[1]}</span>
         </h1>
         <p
           style={{
@@ -912,13 +923,13 @@ export default function HomePage({
             lineHeight: 1.7,
           }}
         >
-          Calibrate, annotate, and measure with reproducible geometric
-          precision.
-          <br /> Export structured data for computational pipelines.
+          {HOME_INTRO}
         </p>
-        <button
-          onClick={() => openView("features")}
+        <a
+          {...featuresLink}
           style={{
+            display: "inline-block",
+            textDecoration: "none",
             marginTop: 20,
             background: "none",
             border: `1px solid ${t.acc}55`,
@@ -932,7 +943,7 @@ export default function HomePage({
           }}
         >
           Explore all features →
-        </button>
+        </a>
       </div>
 
       {/* RECENT CASES */}
@@ -1304,20 +1315,7 @@ export default function HomePage({
               What&apos;s new
             </button>
             <span style={{ color: t.tx3 }}> · </span>
-            <button
-              onClick={() => openView("features")}
-              style={{
-                background: "none",
-                border: "none",
-                padding: 0,
-                color: t.acc,
-                cursor: "pointer",
-                fontSize: 12,
-                fontFamily: "inherit",
-              }}
-            >
-              All features
-            </button>
+            <a {...featuresLink} style={{ color: t.acc, fontSize: 12 }}>All features</a>
             <span style={{ color: t.tx3 }}> · </span>
             <a href="/privacy.html" style={{ color: t.acc, fontSize: 12 }}>Privacy</a>
           </p>
