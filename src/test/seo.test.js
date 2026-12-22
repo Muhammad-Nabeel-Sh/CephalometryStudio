@@ -28,6 +28,10 @@ describe("page heads", () => {
     for (const p of Object.values(PAGES)) expect(p.title).toMatch(/cephalometric/i);
   });
 
+  it("keeps the Google Search Console tag on the home page", () => {
+    expect(meta(page("/"), 'meta[name="google-site-verification"]')).toBeTruthy();
+  });
+
   it("has valid structured data on the home page", () => {
     const data = JSON.parse(page("/").querySelector('script[type="application/ld+json"]').textContent);
     expect(data).toMatchObject({ "@type": "WebApplication", url: `${SITE_URL}/`, offers: { price: "0" } });
