@@ -1,6 +1,12 @@
 # Cephalometry Studio
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21953110.svg)](https://doi.org/10.5281/zenodo.21953110)
+[![Live site](https://img.shields.io/website?url=https%3A%2F%2Fcephalometry-studio.vercel.app&label=live%20site&up_message=online&down_message=offline)](https://cephalometry-studio.vercel.app) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21953110.svg)](https://doi.org/10.5281/zenodo.21953110)
+
+**[Open Cephalometry Studio](https://cephalometry-studio.vercel.app)**: free cephalometric analysis in your browser, with nothing to install and no account. See [all features](https://cephalometry-studio.vercel.app/features).
+
+[![Cephalometry Studio home page: click to open the live site](Screenshots/1-homepage.png)](https://cephalometry-studio.vercel.app)
+
+*Click the preview to open the live site. For research and education only; not cleared for clinical diagnosis or treatment planning.*
 
 A web-based cephalometric analysis application for orthodontics and maxillofacial surgery. Built with React 19, Vite 8, and Canvas 2D. Supports image markup, calibration, formula computation, template library, batch import, session metadata management, and eight research analysis modules (reliability with guided workflow, descriptive/normative, comparative, longitudinal, correlation, diagnostic, superimposition/growth, airway).
 
@@ -10,10 +16,10 @@ A web-based cephalometric analysis application for orthodontics and maxillofacia
 
 |                                         |                                                     |
 | --------------------------------------- | --------------------------------------------------- |
-| ![Homepage](Screenshots/1-homepage.png) | ![Canvas](Screenshots/2-canvas.png)                 |
+| [![Features](Screenshots/5-features.png)](https://cephalometry-studio.vercel.app/features) | ![Canvas](Screenshots/2-canvas.png)                 |
 | ![Examples](Screenshots/3-example.png)  | ![Interpretation](Screenshots/4-interpretation.png) |
 
-*Home screen, tracing workspace, interactive examples, and clinical interpretation.*
+*Features page, tracing workspace, interactive examples, and clinical interpretation.*
 
 ---
 
